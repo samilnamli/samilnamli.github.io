@@ -27,6 +27,4 @@ I am a first-year Ph.D. student in Computer Science at the [Georgia Institute of
 
 Before Georgia Tech, I received my M.Sc. and B.S. in Electrical and Electronics Engineering from [Bilkent University](https://ee.bilkent.edu.tr/en/). My M.Sc. work with [Prof. Süleyman Serdar Kozat](https://kilyos.ee.bilkent.edu.tr/~kozat/) focused on adaptive expert selection for robust and efficient speech-to-text systems. During my B.S., I was also an exchange student at the [National University of Singapore](https://nus.edu.sg/).
 
-Alongside my M.Sc., I was the first engineer on [AiPin](https://www.data-boss.com.tr/aipin.html?lang=en) at DataBoss Analytics, a production on-device AI assistant, where I built a fully offline, real-time speech-to-speech translation pipeline for 30+ languages and developed agentic LLM systems for drones. Earlier, I was a summer research intern at [ETH Zürich](https://ethz.ch/en.html).
-
 You can learn more about my work through my [publications]({{ '/publications/' | relative_url }}). I am always happy to discuss research ideas and collaborations, so please feel free to get in touch.
