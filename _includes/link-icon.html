@@ -1,0 +1,14 @@
+{%- comment -%} Sets `icon` to the Font Awesome classes for a link type. {%- endcomment -%}
+{%- case include.type -%}
+  {%- when "paper" -%}{%- assign icon = "fa-regular fa-file-lines" -%}
+  {%- when "code" -%}{%- assign icon = "fa-brands fa-github" -%}
+  {%- when "project" -%}{%- assign icon = "fa-solid fa-globe" -%}
+  {%- when "report" -%}{%- assign icon = "fa-regular fa-file-lines" -%}
+  {%- when "slides" -%}{%- assign icon = "fa-solid fa-person-chalkboard" -%}
+  {%- when "poster" -%}{%- assign icon = "fa-regular fa-image" -%}
+  {%- when "video" -%}{%- assign icon = "fa-solid fa-play" -%}
+  {%- when "doi" -%}{%- assign icon = "fa-solid fa-arrow-up-right-from-square" -%}
+  {%- when "data" -%}{%- assign icon = "fa-solid fa-database" -%}
+  {%- when "arxiv" -%}{%- assign icon = "fa-solid fa-file-pdf" -%}
+  {%- else -%}{%- assign icon = "fa-solid fa-link" -%}
+{%- endcase -%}

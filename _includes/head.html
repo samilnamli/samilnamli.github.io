@@ -1,0 +1,59 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+{%- assign full_name = site.first_name | append: " " | append: site.last_name -%}
+{%- if page.url == "/" -%}
+  {%- assign page_title = full_name -%}
+{%- else -%}
+  {%- assign page_title = page.title | append: " | " | append: full_name -%}
+{%- endif -%}
+{%- assign page_desc = page.seo_description | default: site.description | strip_newlines | strip -%}
+<title>{{ page_title }}</title>
+<meta name="author" content="{{ full_name }}">
+<meta name="description" content="{{ page_desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+
+<meta property="og:site_name" content="{{ full_name }}">
+<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:description" content="{{ page_desc | escape }}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_desc | escape }}">
+
+{%- if page.url == "/" %}
+{%- assign same = "" | split: "" -%}
+{%- if site.github_username != "" -%}{%- assign u = "https://github.com/" | append: site.github_username -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if site.linkedin_username != "" -%}{%- assign u = "https://www.linkedin.com/in/" | append: site.linkedin_username -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if site.scholar_userid != "" -%}{%- assign u = "https://scholar.google.com/citations?user=" | append: site.scholar_userid -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if site.orcid_id != "" -%}{%- assign u = "https://orcid.org/" | append: site.orcid_id -%}{%- assign same = same | push: u -%}{%- endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ full_name | jsonify }},
+  "alternateName": ["Samil Namli", "A. S. Namli"],
+  "url": {{ "/" | absolute_url | jsonify }},
+  "email": {{ site.email | prepend: "mailto:" | jsonify }},
+  "jobTitle": {{ site.job_title | jsonify }},
+  "affiliation": { "@type": "CollegeOrUniversity", "name": {{ site.affiliation | jsonify }}, "url": {{ site.affiliation_url | jsonify }} },
+  "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "Bilkent University" }],
+  "sameAs": {{ same | jsonify }}
+}
+</script>
+{%- endif %}
+
+<!-- Styles: Bootstrap 4 + Material Design Bootstrap (same stack as al-folio), Font Awesome icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha384-j4sCm7toK1zRBHJMQqiO7gdi/9UOUd5EqQ3MV76aboUCNdpxE8OY4o3cxU/lueMT" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700&amp;display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+
+<!-- Theme (light / dark / system) is applied before first paint to avoid a flash -->
+<script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>initTheme();</script>

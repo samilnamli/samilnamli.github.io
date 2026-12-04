@@ -1,0 +1,134 @@
+# Publications shown on /publications/ and (if `selected: true`) on the about page.
+# Newest first. Fields: see README.md. Authors with `me: true` are underlined;
+# `equal: true` adds a * (equal contribution) marker.
+# `hidden: true` keeps an entry in this file but leaves it off the site (delete the line to show it).
+
+- id: namli2026adastt
+  title: "ADASTT: Adaptive Speech-to-Text Algorithm Selection via Meta-Learning"
+  url: https://doi.org/10.1109/TASLPRO.2026.3675779
+  authors:
+    - { name: "A. Samil Namli", me: true }
+    - { name: "O. Faruk Celik" }
+    - { name: "Eray Yapagci" }
+    - { name: "Suleyman Serdar Kozat", url: https://kilyos.ee.bilkent.edu.tr/~kozat/ }
+  venue: "IEEE Transactions on Audio, Speech and Language Processing"
+  year: 2026
+  note: "Vol. 34, pp. 1787–1801"
+  abbr: "IEEE TASLP"
+  selected: true
+  links:
+    - { type: paper, label: "IEEE Xplore", url: https://ieeexplore.ieee.org/document/11447411 }
+    - { type: doi, label: "DOI", url: https://doi.org/10.1109/TASLPRO.2026.3675779 }
+  abstract: |-
+    We introduce ADASTT, an adaptive meta-learning framework that selects, in real time, the most suitable speech-to-text (STT) model for each incoming audio input. Factors such as background noise, speaker accent, speaking rate, and recording quality cause different STT models to perform better on different inputs. Exhaustively running every model is computationally expensive and inefficient, whereas committing to a single model degrades accuracy. ADASTT addresses this trade-off by computing a lightweight feature vector for each audio input capturing noise level, speaker traits, temporal dynamics, and signal quality and passing it to a probabilistic meta-learner. The meta-learner assigns a probability distribution over candidate STT models and samples a single model to transcribe the audio input. Experiments show that ADASTT consistently reduces the Word Error Rate (WER) across heterogeneous conditions. On the AMI Meeting corpus, which exhibits high acoustic variability, ADASTT achieves a relative WER reduction of 10.6% over traditional fusion methods while being 2.7× faster than standard ROVER fusion. End-to-end ADASTT is approximately 26.5% faster on average than Whisper Large v3 using much smaller S2T algorithms. The framework is learner-agnostic and meta learner or base STT models can be used. We also present boosting-based and neural learners and provide proofs of convergence to a first-order stationary point under mild regularity conditions.
+  bibtex: |-
+    @article{namli2026adastt,
+      title   = {{ADASTT}: Adaptive Speech-to-Text Algorithm Selection via Meta-Learning},
+      author  = {Namli, A. Samil and Celik, O. Faruk and Yapagci, Eray and Kozat, Suleyman Serdar},
+      journal = {IEEE Transactions on Audio, Speech and Language Processing},
+      volume  = {34},
+      pages   = {1787--1801},
+      year    = {2026},
+      doi     = {10.1109/TASLPRO.2026.3675779},
+    }
+
+- id: karaca2026hitasr
+  title: "HIT-ASR: Hierarchical Transformer Routing for Adaptive ASR Expert Selection"
+  url: https://hkaraca.com/hit-asr/
+  authors:
+    - { name: "Huseyin Karaca", url: https://hkaraca.com/ }
+    - { name: "A. Samil Namli", me: true }
+    - { name: "Suleyman Serdar Kozat", url: https://kilyos.ee.bilkent.edu.tr/~kozat/ }
+  year: 2026
+  note: "Under review at IEEE Transactions on Audio, Speech and Language Processing"
+  preview: hit-asr.png
+  selected: true
+  hidden: true
+  links:
+    - { type: paper, label: "Paper", url: https://hkaraca.com/hit-asr/assets/hit-asr.pdf }
+    - { type: code, label: "Code", url: https://github.com/huseyin-karaca/hit-asr }
+    - { type: project, label: "Project page", url: https://hkaraca.com/hit-asr/ }
+  abstract: |-
+    Different pretrained automatic speech recognition (ASR) systems excel under different acoustic conditions, speakers, and domains, so that the system that best transcribes a given clip is not known in advance and varies from clip to clip. We study how to select, for each clip, one system from a pool of complete, frozen, and heterogeneous ASR systems before any of them decodes. We introduce HIT-ASR, a hierarchical transformer router that operates on the frame-level encoder states of every expert: a per-expert temporal encoder summarizes each expert’s frame sequence at that expert’s native frame rate, a cross-expert fusion step combines the summaries, and a WER-aware objective trains the router on the measured error of every expert on every clip. We evaluate HIT-ASR on four corpora (AMI-SDM, Earnings-22, People’s Speech, and AfriSpeech-200), each with its own trio of current open ASR systems. HIT-ASR attains the lowest word error rate (WER) on every corpus, 6.3–11.2% relative below that of the best single expert. Its improvements over the best single expert, over a pooled-feature router trained with the same WER-aware objective, and over two hypothesis-level ensembles are statistically significant on every corpus. At inference, all K expert encoders run once per clip, the router operates on their states, and only the selected expert is decoded. Measured end to end on raw audio, HIT-ASR requires less computation time per clip than the best single expert on three of the four corpora. The code, the data, and a reproducibility package are publicly available.
+  bibtex: |-
+    @unpublished{karaca2026hitasr,
+      title  = {HIT-ASR: Hierarchical Transformer Routing for Adaptive ASR Expert Selection},
+      author = {Karaca, Huseyin and Namli, A. Samil and Kozat, Suleyman Serdar},
+      year   = {2026},
+      note   = {Under review at IEEE Transactions on Audio, Speech and Language Processing},
+    }
+
+- id: karaca2026fastt
+  title: "FASTT: Feature-Adaptive Speech-to-Text Model Selection"
+  url: https://hkaraca.com/fastt/
+  authors:
+    - { name: "A. Samil Namli", me: true, equal: true }
+    - { name: "Huseyin Karaca", url: https://hkaraca.com/, equal: true }
+    - { name: "Suleyman Serdar Kozat", url: https://kilyos.ee.bilkent.edu.tr/~kozat/ }
+  year: 2026
+  note: "Under review at Expert Systems with Applications"
+  preview: fastt.png
+  selected: true
+  links:
+    - { type: paper, label: "Paper", url: https://hkaraca.com/fastt/assets/fastt.pdf }
+    - { type: code, label: "Code", url: https://github.com/huseyin-karaca/fastt }
+    - { type: project, label: "Project page", url: https://hkaraca.com/fastt/ }
+  abstract: |-
+    Existing approaches to automatic speech recognition (ASR) either rely on a single speech-to-text (STT) model or combine multiple models through computationally expensive ensemble techniques, leading to suboptimal trade-offs between accuracy and efficiency across diverse acoustic conditions. Since different STT models exhibit complementary strengths, selecting the most suitable model for each input can significantly improve transcription accuracy. Here, we introduce FASTT, a feature-adaptive STT selection framework that learns to select the most appropriate pretrained STT model for each input. FASTT jointly learns a task-aligned feature transformation and a lightweight selection function based on acoustic and embedding-derived features, and is trained in an end-to-end manner to minimize a cumulative transcription-error objective. Due to this end-to-end training, we learn both the features that best distinguish between STT models and the selection algorithm so that FASTT outperforms static selection and standard routing methods. Across five English corpora spanning read, parliamentary, meeting, financial and crowd-sourced speech, evaluated with 5×2 cross-validation and paired significance tests, FASTT is significantly better than the best single model on four of the five corpora (p < 0.05) and statistically tied with it on the fifth, and recovers up to 32% of the per-utterance oracle headroom. Because FASTT selects from the members’ encoder outputs and decodes only the chosen member, it avoids up to 86% of the decoding time of a decode-all ensemble with a microsecond-scale selector overhead. Furthermore, we show that the selector training procedures converge to first-order stationary points of the training objective under mild smoothness conditions for a fixed feature transformation, and we publicly release the code to support reproducibility.
+  bibtex: |-
+    @unpublished{karaca2026fastt,
+      title  = {FASTT: Feature-Adaptive Speech-to-Text Model Selection},
+      author = {Karaca, Huseyin and Namli, A. Samil and Kozat, Suleyman Serdar},
+      year   = {2026},
+      note   = {Under review at Expert Systems with Applications},
+    }
+
+- id: karaca2026tafs
+  title: "TAFS: Transformer-Attentive Feature Selection for Sequential Regression"
+  url: https://hkaraca.com/tafs/
+  authors:
+    - { name: "Huseyin Karaca", url: https://hkaraca.com/ }
+    - { name: "A. Samil Namli", me: true }
+    - { name: "Suleyman Serdar Kozat", url: https://kilyos.ee.bilkent.edu.tr/~kozat/ }
+  year: 2026
+  note: "Under review"
+  preview: tafs.png
+  selected: false
+  hidden: true
+  links:
+    - { type: paper, label: "Paper", url: https://hkaraca.com/tafs/assets/tafs.pdf }
+    - { type: project, label: "Project page", url: https://hkaraca.com/tafs/ }
+  abstract: |-
+    We study sequential regression in dynamically changing environments under a mixture-of-experts setting. A set of experts produces predictions in parallel, while the best-performing expert and the relevance of the available features may change over time. Our objective is to determine the expert combination weights using the features available to the experts and additional side information. We introduce TAFS, a transformer-based ensemble method that conditions feature attention on recent target history. The method represents individual features as tokens and uses their context-dependent representations to compute combination weights over a fixed pool of experts. We consider unconstrained, affine, and convex combinations and train the proposed model by minimizing cumulative prediction error while keeping the experts fixed. We establish differentiability properties of the training objective, a stationary-point convergence result under standard smoothness assumptions, and boundedness of convex combinations for bounded expert predictions. On a synthetic regime-switching task, TAFS reduces mean squared prediction error by 41% relative to its context-free variant. In the real-data experiments, TAFS reduces mean absolute scaled error by up to 56% compared with the LightGBM ensemble and by up to 55% compared with the strongest static feature-transform baseline. We release the source code to support reproducibility and further research.
+  bibtex: |-
+    @unpublished{karaca2026tafs,
+      title  = {TAFS: Transformer-Attentive Feature Selection for Sequential Regression},
+      author = {Karaca, Huseyin and Namli, A. Samil and Kozat, Suleyman Serdar},
+      year   = {2026},
+      note   = {Under review.},
+    }
+
+- id: karaca2026hitforecast
+  title: "HiT-Forecast: Hierarchical Transformer Routing over Foundation Time-Series Models"
+  url: https://hkaraca.com/hit-forecast/
+  authors:
+    - { name: "Huseyin Karaca", url: https://hkaraca.com/ }
+    - { name: "A. Samil Namli", me: true }
+    - { name: "Suleyman Serdar Kozat", url: https://kilyos.ee.bilkent.edu.tr/~kozat/ }
+  year: 2026
+  note: "Preprint"
+  preview: hit-forecast.png
+  selected: false
+  hidden: true
+  links:
+    - { type: paper, label: "Paper", url: https://hkaraca.com/hit-forecast/assets/hit-forecast.pdf }
+    - { type: project, label: "Project page", url: https://hkaraca.com/hit-forecast/ }
+  abstract: |-
+    Time-series foundation models are now competitive zero-shot forecasters, yet no single model dominates across data sources and horizons. Picking the right foundation model for a given target series is therefore an open problem. We pose this problem at the level of an individual series rather than at the level of an individual forecasting window. For each series, the first 80% of its windows are run once through a pool of frozen foundation encoders to obtain pooled per-window embeddings; a meta-learner reads these embeddings, possibly together with the same-prefix history-error vector of the experts, and outputs a single routing distribution that is then applied to every future window of the same series. We implement this framework as HiT-Forecast, a hierarchical transformer encoder-pooling router whose tokens are per-window embeddings. The same architecture covers a linear-probe and a tree-based meta-learner as constrained baselines, allowing a controlled feature ablation: the embeddings-plus-history arm recovers 50.0% of the best-static-to-oracle MASE gap on M4-hourly, compared with 29.5% for the feature-free history-argmin baseline and 8.9% for a linear probe on embeddings alone, with similar margins on M4-daily and M4-weekly. Complementing this positive result, a feature-free signal-ceiling analysis on three standard long-term-forecasting caches shows that the per-window argmin target on these benchmarks is statistically indistinguishable from min-of-K noise, which bounds what any per-window router on these caches can deliver and motivates the series-level reframing.
+  bibtex: |-
+    @unpublished{karaca2026hitforecast,
+      title  = {HiT-Forecast: Hierarchical Transformer Routing over Foundation Time-Series Models},
+      author = {Karaca, Huseyin and Namli, A. Samil and Kozat, Suleyman Serdar},
+      year   = {2026},
+      note   = {Preprint.},
+    }

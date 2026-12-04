@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# Site settings. After editing this file, restart `jekyll serve` to see changes.
+# ---------------------------------------------------------------------------
+
+first_name: A. Samil
+last_name: Namli
+title: A. Samil Namli
+description: >-
+  A. Samil Namli, Ph.D. student in Computer Science at Georgia Tech working on
+  adaptive and efficient inference for multimodal models and agents.
+
+# For a GitHub Pages user site (repo named samilnamli.github.io) keep baseurl empty.
+# If you later attach a custom domain, change `url` to it (e.g. https://samilnamli.com)
+# and add a CNAME file containing just the domain.
+url: https://samilnamli.github.io
+baseurl: ""
+lang: en
+
+# Contact + profiles (leave a field empty to hide its icon on the about page)
+email: anamli3@gatech.edu
+github_username: samilnamli
+linkedin_username: asamilnamli
+scholar_userid: ""        # Google Scholar: the value after "user=" in your profile URL
+orcid_id: ""              # e.g. 0000-0000-0000-0000
+
+# Affiliation (used for search-engine metadata)
+job_title: Ph.D. Student
+affiliation: Georgia Institute of Technology
+affiliation_url: https://www.gatech.edu/
+
+# ---------------------------------------------------------------------------
+# Build settings (GitHub Pages builds this site with its built-in Jekyll)
+# ---------------------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache

@@ -1,0 +1,35 @@
+<header>
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item {% if page.url == '/' %}active{% endif %}">
+            <a class="nav-link" href="{{ '/' | relative_url }}">about{% if page.url == '/' %} <span class="sr-only">(current)</span>{% endif %}</a>
+          </li>
+          {%- assign nav_pages = site.pages | where: "nav", true | sort: "nav_order" -%}
+          {%- for p in nav_pages %}
+          <li class="nav-item {% if page.url == p.url %}active{% endif %}">
+            <a class="nav-link" href="{{ p.url | relative_url }}">{{ p.title }}{% if page.url == p.url %} <span class="sr-only">(current)</span>{% endif %}</a>
+          </li>
+          {%- endfor %}
+          <li class="toggle-container">
+            <button id="light-toggle" title="Change theme" aria-label="Change theme (system, light, dark)">
+              <i class="fa-solid fa-circle-half-stroke" id="light-toggle-system" aria-hidden="true"></i>
+              <i class="fa-solid fa-moon" id="light-toggle-dark" aria-hidden="true"></i>
+              <i class="fa-solid fa-sun" id="light-toggle-light" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <progress id="progress" value="0">
+    <div class="progress-container"><span class="progress-bar"></span></div>
+  </progress>
+</header>

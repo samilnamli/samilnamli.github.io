@@ -1,0 +1,64 @@
+---
+layout: default
+---
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title"><span class="font-weight-bold">{{ site.first_name }}</span> {{ site.last_name }}</h1>
+    <p class="desc">{{ page.subtitle }}</p>
+  </header>
+
+  <article>
+    <div class="profile float-right">
+      {%- if page.profile.image and page.profile.image != "" %}
+      <figure>
+        <img src="{{ page.profile.image | relative_url }}" class="img-fluid z-depth-1 rounded" width="100%" height="auto" alt="{{ site.first_name }} {{ site.last_name }}" loading="eager">
+      </figure>
+      {%- endif %}
+      {%- if page.profile.more_info %}
+      <div class="more-info">
+        {%- for line in page.profile.more_info %}
+        <p>{{ line }}</p>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+
+    <div class="clearfix">
+      {%- if page.callout %}
+      <div class="callout">{{ page.callout | markdownify }}</div>
+      {%- endif %}
+      {{ content }}
+      {% include social.html %}
+    </div>
+
+    {%- if page.news and site.data.news.size > 0 %}
+    <h2>news &amp; highlights</h2>
+    <div class="news">
+      <div class="table-responsive" style="max-height: 12rem">
+        <table class="table table-sm table-borderless">
+          {%- for item in site.data.news %}
+          <tr>
+            <th scope="row" style="width: 20%">{{ item.date }}</th>
+            <td>{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</td>
+          </tr>
+          {%- endfor %}
+        </table>
+      </div>
+    </div>
+    <br>
+    {%- endif %}
+
+    {%- if page.selected_papers %}
+    <h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a></h2>
+    <div class="publications">
+      <ol class="bibliography">
+        {%- for pub in site.data.publications %}
+        {%- if pub.selected and pub.hidden != true %}
+        <li>{% include publication.html pub=pub %}</li>
+        {%- endif %}
+        {%- endfor %}
+      </ol>
+    </div>
+    {%- endif %}
+  </article>
+</div>

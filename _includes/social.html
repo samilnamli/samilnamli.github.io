@@ -1,0 +1,17 @@
+<div class="profile-links">
+  {%- if site.scholar_userid != "" %}
+  <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" title="Google Scholar" rel="me noopener" target="_blank"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+  {%- endif %}
+  {%- if site.github_username != "" %}
+  <a href="https://github.com/{{ site.github_username }}" title="GitHub" rel="me noopener" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i>{{ site.github_username }}</a>
+  {%- endif %}
+  {%- if site.linkedin_username != "" %}
+  <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn" rel="me noopener" target="_blank"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>{{ site.linkedin_username }}</a>
+  {%- endif %}
+  {%- if site.orcid_id != "" %}
+  <a href="https://orcid.org/{{ site.orcid_id }}" title="ORCID" rel="me noopener" target="_blank"><i class="fa-brands fa-orcid" aria-hidden="true"></i>ORCID</a>
+  {%- endif %}
+  {%- if site.email != "" %}
+  <a href="mailto:{{ site.email }}" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+  {%- endif %}
+</div>

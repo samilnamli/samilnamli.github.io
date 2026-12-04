@@ -1,0 +1,20 @@
+---
+layout: page
+title: publications
+permalink: /publications/
+description: "* denotes equal contribution."
+nav: true
+nav_order: 1
+---
+<div class="publications">
+  {%- assign visible = site.data.publications | where_exp: "p", "p.hidden != true" -%}
+  {%- assign by_year = visible | group_by: "year" -%}
+  {%- for group in by_year %}
+  <h2 class="bibliography">{{ group.name }}</h2>
+  <ol class="bibliography">
+    {%- for pub in group.items %}
+    <li>{% include publication.html pub=pub %}</li>
+    {%- endfor %}
+  </ol>
+  {%- endfor %}
+</div>

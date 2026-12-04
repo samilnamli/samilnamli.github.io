@@ -1,0 +1,28 @@
+{%- assign p = include.project -%}
+<div class="row">
+  <div class="col col-sm-2 abbr">
+    {%- if p.preview %}
+    <figure>
+      <img src="{{ p.preview | prepend: '/assets/img/project_preview/' | relative_url }}" class="preview z-depth-1 rounded" width="100%" height="auto" alt="{{ p.title | escape }}" data-zoomable loading="lazy">
+    </figure>
+    {%- elsif p.abbr %}
+    <abbr class="badge rounded w-100">{{ p.abbr }}</abbr>
+    {%- endif %}
+  </div>
+  <div class="col-sm-8">
+    <div class="title">{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+    {%- if p.venue %}
+    <div class="periodical"><em>{{ p.venue }}</em></div>
+    {%- endif %}
+    {%- if p.description %}
+    <div class="mt-1 mb-0 project-desc">{{ p.description | markdownify }}</div>
+    {%- endif %}
+    {%- if p.links %}
+    <div class="links pub-links">
+      {%- for l in p.links %}
+      {% include link-icon.html type=l.type %}<a href="{{ l.url }}" class="pub-btn"{% if l.url contains '://' %} rel="external noopener" target="_blank"{% endif %}><i class="{{ icon }}" aria-hidden="true"></i>{{ l.label }}</a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</div>

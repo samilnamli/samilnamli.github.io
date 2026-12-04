@@ -1,0 +1,69 @@
+{%- assign p = include.pub -%}
+{%- capture nl %}
+{% endcapture -%}
+<div class="row">
+  <div class="col col-sm-2 abbr">
+    {%- if p.preview %}
+    <figure>
+      <img src="{{ p.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" class="preview z-depth-1 rounded" width="100%" height="auto" alt="{{ p.title | escape }}" data-zoomable loading="lazy">
+    </figure>
+    {%- elsif p.abbr %}
+    <abbr class="badge rounded w-100">{{ p.abbr }}</abbr>
+    {%- endif %}
+  </div>
+  <div id="{{ p.id }}" class="col-sm-8">
+    {%- if p.abstract %}
+    <input type="checkbox" class="pub-toggle toggle-abstract" id="{{ p.id }}-abstract" aria-controls="{{ p.id }}-abstract-text">
+    {%- endif %}
+    {%- if p.bibtex %}
+    <input type="checkbox" class="pub-toggle toggle-bibtex" id="{{ p.id }}-bibtex" aria-controls="{{ p.id }}-bibtex-text">
+    {%- endif %}
+    <div class="title">{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+    <div class="author">
+      {%- for a in p.authors -%}
+        {%- if forloop.last and forloop.length > 1 -%}{% if forloop.length > 2 %}, {% else %} {% endif %}and {% elsif forloop.index > 1 %}, {% endif -%}
+        {%- if a.me -%}<em>{{ a.name }}</em>{%- elsif a.url -%}<a href="{{ a.url }}" rel="external noopener" target="_blank">{{ a.name }}</a>{%- else -%}{{ a.name }}{%- endif -%}
+        {%- if a.equal -%}<sup>*</sup>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="periodical">{% if p.venue %}<em>{{ p.venue }}</em>, {% endif %}{{ p.year }}</div>
+    {%- if p.note %}
+    <div class="periodical">{{ p.note }}</div>
+    {%- endif %}
+    {%- assign eq = p.authors | where: "equal", true -%}
+    {%- if eq.size > 0 %}
+    <div class="periodical equal-note"><sup>*</sup>Equal contribution</div>
+    {%- endif %}
+    <div class="links pub-links">
+      {%- if p.abstract %}
+      <label for="{{ p.id }}-abstract" class="pub-btn btn-abstract"><i class="fa-solid fa-align-left" aria-hidden="true"></i>Abstract</label>
+      {%- endif %}
+      {%- for l in p.links %}
+      {% include link-icon.html type=l.type %}<a href="{{ l.url }}" class="pub-btn"{% if l.url contains '://' %} rel="external noopener" target="_blank"{% endif %}><i class="{{ icon }}" aria-hidden="true"></i>{{ l.label }}</a>
+      {%- endfor %}
+      {%- if p.bibtex %}
+      <label for="{{ p.id }}-bibtex" class="pub-btn btn-bibtex"><i class="fa-solid fa-quote-right" aria-hidden="true"></i>BibTeX</label>
+      {%- endif %}
+    </div>
+    {%- if p.abstract %}
+    <div class="abstract hidden" id="{{ p.id }}-abstract-text">
+      <p>{{ p.abstract | escape }}</p>
+    </div>
+    {%- endif %}
+    {%- if p.bibtex %}
+    <div class="bibtex hidden" id="{{ p.id }}-bibtex-text">
+      <div class="bibtex-panel">
+        <pre>
+          {%- assign lines = p.bibtex | strip | split: nl -%}
+          {%- for line in lines -%}
+            {%- assign key = line | split: "= " | first -%}
+            {%- if forloop.first or forloop.last or key == line -%}{%- assign ind = 0 -%}{%- else -%}{%- assign ind = key | size | plus: 3 -%}{%- endif -%}
+            <span class="bibtex-line" style="--bibtex-indent: {{ ind }}ch; --bibtex-indent-negative: -{{ ind }}ch">{{ line | escape }}</span>{{ nl }}
+          {%- endfor -%}
+        </pre>
+        <button type="button" class="bibtex-copy" aria-label="Copy BibTeX citation" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent.trim()).then(() => { this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy', 1500); })">Copy</button>
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+</div>
