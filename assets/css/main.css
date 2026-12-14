@@ -793,3 +793,24 @@ footer.sticky-bottom .container {
 html[data-theme="dark"] .table {
   color: var(--global-text-color);
 }
+
+/* "Get in touch" box after the intro: contact links plus postal address */
+.contact-box {
+  margin-top: 1.75rem;
+}
+.contact-box .contact-title {
+  margin-bottom: 0.4rem;
+  font-weight: bold;
+}
+.contact-box .profile-links {
+  justify-content: flex-start;
+  margin: 0 0 0.5rem;
+  gap: 0.4rem 1.5rem;
+}
+.contact-box .profile-links a i {
+  font-size: 1.4rem;
+}
+.contact-box .contact-address {
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+}

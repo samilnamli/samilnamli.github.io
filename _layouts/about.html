@@ -8,10 +8,12 @@ layout: default
   </header>
 
   <article>
+    {%- assign photo = site.static_files | where: "path", page.profile.image | first -%}
+    {%- if photo or page.profile.more_info %}
     <div class="profile float-right">
-      {%- if page.profile.image and page.profile.image != "" %}
+      {%- if photo %}
       <figure>
-        <img src="{{ page.profile.image | relative_url }}" class="img-fluid z-depth-1 rounded" width="100%" height="auto" alt="{{ site.first_name }} {{ site.last_name }}" loading="eager">
+        <img src="{{ page.profile.image | relative_url }}" class="img-fluid z-depth-1 rounded" width="100%" height="auto" alt="Photo of {{ site.first_name }} {{ site.last_name }}" loading="eager">
       </figure>
       {%- endif %}
       {%- if page.profile.more_info %}
@@ -22,13 +24,20 @@ layout: default
       </div>
       {%- endif %}
     </div>
+    {%- endif %}
 
     <div class="clearfix">
       {%- if page.callout %}
       <div class="callout">{{ page.callout | markdownify }}</div>
       {%- endif %}
       {{ content }}
-      {% include social.html %}
+      <div class="callout contact-box">
+        <p class="contact-title">Get in touch</p>
+        {% include social.html %}
+        {%- if page.contact %}
+        <p class="contact-address">{{ page.contact | join: " · " }}</p>
+        {%- endif %}
+      </div>
     </div>
 
     {%- if page.news and site.data.news.size > 0 %}
